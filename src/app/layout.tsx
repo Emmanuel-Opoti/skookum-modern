@@ -7,6 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import StructuredData from "@/components/StructuredData";
 import ScrollProgress from "@/components/ScrollProgress";
 import "./globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const workSans = Work_Sans({
   variable: "--font-worksans",
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+	<GoogleAnalytics gaId="G-Z3SQ1F45C6" />
       </body>
     </html>
   );
