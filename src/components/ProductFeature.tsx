@@ -6,7 +6,7 @@ import Reveal from "./Reveal";
 export type ProductItem = {
   title: string;
   description: string;
-  images: string[];
+  images: Array<string | { src: string; alt: string }>;
 };
 
 export default function ProductFeature({
@@ -28,19 +28,24 @@ export default function ProductFeature({
             item.images.length > 1 ? "grid-cols-2" : "grid-cols-1"
           }`}
         >
-          {item.images.map((src) => (
-            <div
-              key={src}
-              className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10"
-            >
-              <Image
-                src={src}
-                alt={item.title}
-                fill
-                className="object-cover transition-transform duration-700 hover:scale-105"
-              />
-            </div>
-          ))}
+          {item.images.map((image) => {
+            const { src, alt } =
+              typeof image === "string" ? { src: image, alt: item.title } : image;
+
+            return (
+              <div
+                key={src}
+                className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10"
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+            );
+          })}
         </div>
 
         <div>

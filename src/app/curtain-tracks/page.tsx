@@ -8,12 +8,12 @@ import Reveal from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Curtain Tracks & Rods in Nairobi",
   description:
-    "Ordinary, ripple, bendable, and corded curtain tracks plus decorative curtain rods, made to measure in Nairobi, Kenya.",
+    "Compare made-to-measure curtain tracks and rods in Nairobi, including bendable, ripple and motorized options. Request a free site visit and quote.",
   alternates: { canonical: "/curtain-tracks/" },
   openGraph: {
     title: "Curtain Tracks & Rods in Nairobi | Skookum Investments Ltd",
     description:
-      "Made-to-measure curtain tracks and rods in Nairobi, Kenya — ordinary, ripple, bendable, and corded systems.",
+      "Compare made-to-measure curtain tracks and rods in Nairobi, including bendable, ripple and motorized options. Request a free site visit and quote.",
     url: "/curtain-tracks/",
     images: ["/images/page-heroes/curtain-tracks.jpg"],
   },
@@ -24,7 +24,16 @@ const options: ProductItem[] = [
     title: "Ordinary Curtain Tracks",
     description:
       "Ordinary curtain tracks, also referred to as standard curtain tracks, are basic systems used to hang curtains or draperies. Typically made from metal or plastic, they're available in various lengths and configurations to accommodate different window sizes and curtain styles.",
-    images: ["/images/products/ordinary-tracks-1.jpg", "/images/products/ordinary-tracks-2.jpg"],
+    images: [
+      {
+        src: "/images/products/ordinary-tracks-1.jpg",
+        alt: "Curtains hanging from a ceiling-mounted track",
+      },
+      {
+        src: "/images/products/ordinary-tracks-2.jpg",
+        alt: "Close-up of the ceiling-mounted curtain track",
+      },
+    ],
   },
   {
     title: "Ripple Curtain Tracks",
@@ -65,28 +74,48 @@ export default function CurtainTracksPage() {
       <section className="mx-auto max-w-4xl px-6 py-20 text-center md:px-8">
         <Reveal>
           <p className="text-white/70 leading-relaxed">
-            Explore our wide range of curtain tracks and rods, designed to offer
-            both style and functionality for every window. Whether you&rsquo;re
-            looking for a simple solution or a more sophisticated system, we have
-            options to suit your needs.
+            For a bay window, consider a bendable curtain track that follows the
+            curve. Choose a ripple track for even folds, or a double rod to hang
+            sheers and curtains separately. If you’d like motorized curtain
+            tracks, ask about options for your windows during a free site visit
+            in Nairobi. For sliding doors, compare{" "}
+            <Link
+              href="/specialized-treatments/"
+              className="underline underline-offset-4 transition-colors hover:text-gold"
+            >
+              panel blinds
+            </Link>.
           </p>
           <Link
             href="/contact"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-gold-light"
           >
-            Request a Brochure <ArrowRight size={16} />
+            Request a Free Site Visit <ArrowRight size={16} />
           </Link>
         </Reveal>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24 md:px-8">
         <Reveal className="mb-6 text-center">
-          <h2 className="font-display text-3xl text-white sm:text-4xl">Our Available Options</h2>
+          <h2 className="font-display text-3xl text-white sm:text-4xl">Types of Curtain Rails, Tracks and Rods</h2>
           <div className="mx-auto mt-4 h-px w-16 bg-gold" />
         </Reveal>
         <div className="divide-y divide-white/10">
           {options.map((item, i) => (
-            <ProductFeature key={item.title} item={item} reverse={i % 2 === 1} />
+            <div key={item.title}>
+              <ProductFeature item={item} reverse={i % 2 === 1} />
+              {item.title === "Ordinary Curtain Tracks" && (
+                <p className="-mt-6 pb-8 text-center text-white/70 leading-relaxed">
+                  Prefer adjustable slats to curtains? Explore{" "}
+                  <Link
+                    href="/window-blinds/"
+                    className="underline underline-offset-4 transition-colors hover:text-gold"
+                  >
+                    Venetian and vertical blinds
+                  </Link>.
+                </p>
+              )}
+            </div>
           ))}
         </div>
       </section>

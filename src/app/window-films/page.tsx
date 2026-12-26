@@ -83,14 +83,22 @@ export default function WindowFilmsPage() {
       <section className="mx-auto max-w-4xl px-6 py-20 text-center md:px-8">
         <Reveal>
           <p className="text-white/70 leading-relaxed">
-            From UV protection to privacy and safety, our range of films is
-            engineered to enhance any space — indoors or on the road.
+            Enjoy the daylight with less glare and added UV protection. Give
+            your glass office partitions a little more privacy, or finish your
+            car with a sleek tint. Prefer privacy you can adjust throughout
+            the day? Explore our{" "}
+            <Link
+              href="/window-blinds/"
+              className="underline underline-offset-4 transition-colors hover:text-gold"
+            >
+              window blinds
+            </Link>.
           </p>
           <Link
             href="/contact"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-gold-light"
           >
-            Request a Brochure <ArrowRight size={16} />
+            Request a Free Site Visit <ArrowRight size={16} />
           </Link>
         </Reveal>
       </section>
@@ -99,12 +107,25 @@ export default function WindowFilmsPage() {
 
       <section className="mx-auto max-w-6xl px-6 pb-24 md:px-8">
         <Reveal className="mb-6 text-center">
-          <h2 className="font-display text-3xl text-white sm:text-4xl">Our Available Options</h2>
+          <h2 className="font-display text-3xl text-white sm:text-4xl">Find Your Window Film</h2>
           <div className="mx-auto mt-4 h-px w-16 bg-gold" />
         </Reveal>
         <div className="divide-y divide-white/10">
           {options.map((item, i) => (
-            <ProductFeature key={item.title} item={item} reverse={i % 2 === 1} />
+            <div key={item.title}>
+              <ProductFeature item={item} reverse={i % 2 === 1} />
+              {item.title === "Solar Control Film" && (
+                <p className="-mt-6 pb-8 text-center text-white/70 leading-relaxed">
+                  For a shaded balcony, explore{" "}
+                  <Link
+                    href="/specialized-treatments/"
+                    className="underline underline-offset-4 transition-colors hover:text-gold"
+                  >
+                    outdoor blinds
+                  </Link>.
+                </p>
+              )}
+            </div>
           ))}
         </div>
       </section>
